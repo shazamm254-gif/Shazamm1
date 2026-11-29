@@ -18,3 +18,9 @@ reports/
 .DS_Store
 .idea/
 .vscode/
+
+# PROVEN REMIX
+data/cache/
+formats/*.json
+output/
+data/transcripts/
