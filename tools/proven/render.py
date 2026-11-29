@@ -26,6 +26,8 @@ from pathlib import Path
 PIPE = Path(__file__).resolve().parents[1] / "render_pipeline"
 if str(PIPE) not in sys.path:
     sys.path.insert(0, str(PIPE))
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from pipeline.assemble import (concat_segments, ffprobe_duration,  # noqa: E402
                                fit_image_to_canvas, ken_burns_segment,
@@ -47,8 +49,17 @@ def concat_audio(parts: list[str], out_path: str) -> str:
 
 def render(beats: list[dict], images: list[str], out_path: str,
            tts, build_dir: str, config: Config | None = None,
-           captions: bool = True) -> dict:
-    """beats: [{"text": ..., "caption": ...}], images: one path per beat."""
+           captions: bool = True, voiceover: str | None = None,
+           pause: float | None = None) -> dict:
+    """beats: [{"text": ..., "caption": ...}], images: one path per beat.
+
+    With `voiceover`, a recorded read is used instead of synthesising one:
+    either a folder of one file per beat, or a single file of the whole
+    read whose beat boundaries are found by vo.split_single. Either way
+    the result is one audio file per beat, measured, so the rest of this
+    function does not care which produced it -- the image is held for the
+    beat's real length in both cases.
+    """
     cfg = config or Config()
     build = Path(build_dir)
     build.mkdir(parents=True, exist_ok=True)
@@ -56,19 +67,24 @@ def render(beats: list[dict], images: list[str], out_path: str,
         raise ValueError(f"{len(beats)} beats but {len(images)} images -- "
                          f"this mode needs exactly one image per beat")
 
-    audio_parts, durations = [], []
-    for i, b in enumerate(beats):
-        wav = str(build / f"beat_{i:02d}.wav")
-        tts.synthesize(b["text"], wav)
-        # Normalise every beat to the same rate/layout so concat is exact
-        norm = str(build / f"beat_{i:02d}_n.wav")
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav,
-                        "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", norm],
-                       check=True)
-        d = ffprobe_duration(norm)
-        audio_parts.append(norm)
-        durations.append(d)
-        print(f"    beat {i + 1}/{len(beats)}  {d:5.2f}s  {b['text'][:44]}")
+    if voiceover:
+        import vo
+        audio_parts = vo.beat_audio(voiceover, beats, build, pause)
+        durations = [ffprobe_duration(p) for p in audio_parts]
+    else:
+        audio_parts, durations = [], []
+        for i, b in enumerate(beats):
+            wav = str(build / f"beat_{i:02d}.wav")
+            tts.synthesize(b["text"], wav)
+            # Normalise every beat to the same rate/layout so concat is exact
+            norm = str(build / f"beat_{i:02d}_n.wav")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav,
+                            "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le",
+                            norm], check=True)
+            d = ffprobe_duration(norm)
+            audio_parts.append(norm)
+            durations.append(d)
+            print(f"    beat {i + 1}/{len(beats)}  {d:5.2f}s  {b['text'][:44]}")
 
     narration = concat_audio(audio_parts, str(build / "narration.wav"))
     total = sum(durations)
@@ -105,4 +121,6 @@ def render(beats: list[dict], images: list[str], out_path: str,
                     "-shortest", "-movflags", "+faststart", out_path], check=True)
 
     return {"out": out_path, "seconds": round(total, 2),
-            "beat_seconds": [round(d, 2) for d in durations]}
+            "beat_seconds": [round(d, 2) for d in durations],
+            "voice": f"supplied read ({voiceover})" if voiceover
+                     else "edge-tts en-US-GuyNeural"}

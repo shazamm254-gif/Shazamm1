@@ -107,7 +107,8 @@ def load_images(image_dir: str | None, n: int, build_dir: Path,
 
 
 def phase_build(script_path: str, image_dir: str | None, voice_name: str,
-                max_overlap: float) -> dict:
+                max_overlap: float, voiceover: str | None = None,
+                pause: float | None = None) -> dict:
     spec = json.loads(Path(script_path).read_text())
     card = json.loads((ROOT / spec["source_card"]).read_text()) \
         if not os.path.isabs(spec["source_card"]) \
@@ -136,14 +137,26 @@ def phase_build(script_path: str, image_dir: str | None, voice_name: str,
     build_dir = out_dir / "_build"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    print("STEP 3  render (one voice pass per beat, image held to its own length)")
+    if voiceover:
+        print(f"STEP 3  render (cut to the supplied read, {voiceover})")
+    else:
+        print("STEP 3  render (one voice pass per beat, image held to its own length)")
     import render as rnd
+    import vo as vo_mod
     from voice import get_voice
-    res = rnd.render(beats,
-                     load_images(image_dir, len(beats), build_dir,
-                                 [b.get("image_prompt", "") for b in beats]),
-                     str(out_dir / "final.mp4"),
-                     get_voice(voice_name), str(build_dir))
+    try:
+        res = rnd.render(beats,
+                         load_images(image_dir, len(beats), build_dir,
+                                     [b.get("image_prompt", "") for b in beats]),
+                         str(out_dir / "final.mp4"),
+                         get_voice(voice_name), str(build_dir),
+                         voiceover=voiceover, pause=pause)
+    except vo_mod.CannotAlign as e:
+        print(f"\nSTOPPED: {e}")
+        print("\nNothing was rendered. A boundary in the wrong place puts the "
+              "picture on the wrong words for a whole beat, so this refuses "
+              "rather than guess.")
+        raise SystemExit(5)
 
     print("STEP 5  package")
     write_report(out_dir, spec, card, guard, res)
@@ -197,6 +210,7 @@ def write_report(out_dir: Path, spec: dict, card: dict, guard: dict, res: dict):
         f"- Title reuses source wording: **{'yes' if guard['title_too_close'] else 'no'}**",
         "", "## Render", "",
         f"- `final.mp4` — {res['seconds']}s, 1080x1920",
+        f"- Voice: {res.get('voice', 'edge-tts en-US-GuyNeural')}",
         f"- Per-beat lengths: {', '.join(f'{d}s' for d in res['beat_seconds'])}",
         "", "## Facts to verify", "",
     ]
@@ -234,10 +248,19 @@ def main():
     d.add_argument("--source", default="youtube",
                    help="'youtube' (API) or a JSON file of pre-found videos")
 
+    c = sub.add_parser("card", help="format card from a Short you were given")
+    c.add_argument("rest", nargs=argparse.REMAINDER)
+
     b = sub.add_parser("build")
     b.add_argument("script")
     b.add_argument("--image-dir", default=None)
     b.add_argument("--voice", default="edge")
+    b.add_argument("--vo", default=None,
+                   help="a recorded read to cut to: one file per beat in a "
+                        "folder, or one file of the whole read")
+    b.add_argument("--pause", type=float, default=None,
+                   help="with a single --vo file, force the pause threshold "
+                        "instead of choosing the most stable one")
     b.add_argument("--max-overlap", type=float,
                    default=originality.DEFAULT_MAX_OVERLAP)
 
@@ -245,8 +268,13 @@ def main():
     if a.cmd == "discover":
         r = phase_discover(a.niche, a.count, a.source)
         print(json.dumps({"cards": r["cards"]}, indent=2))
+    elif a.cmd == "card":
+        import supplied
+        sys.argv = ["supplied"] + a.rest
+        supplied.main()
     else:
-        phase_build(a.script, a.image_dir, a.voice, a.max_overlap)
+        phase_build(a.script, a.image_dir, a.voice, a.max_overlap,
+                    a.vo, a.pause)
 
 
 if __name__ == "__main__":

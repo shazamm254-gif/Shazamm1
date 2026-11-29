@@ -13,25 +13,31 @@ video. Never hand them a command to run.
 Parse `$ARGUMENTS`: the niche is everything before any `count=N`; `count`
 defaults to 1.
 
-## Step 1 — find proven Shorts
+## Step 1 — the Short to learn from
+
+**The usual case: Rodney hands one over.** He finds the videos himself. He
+will give a link and what the stats said; he cannot get transcripts. Build
+the card straight from that — no search, no quota:
 
 ```
-python3 tools/proven/run.py discover "<niche>" --count <N>
+python3 tools/proven/run.py card "<link>" --title "..." \
+    --views 8.9M --subs 1.1M --length 0:59 --channel "..." [--beats 5]
 ```
 
-This uses the YouTube Data API when a key is available (free, 10k units a
-day; `search.list` costs 100) and caches every response in `data/cache/`
-for 24 hours. If it stops on quota, say so in one line and stop.
+If he also pastes the spoken words, drop them in
+`data/transcripts/<video_id>.txt` first and the card is built on what was
+actually said instead of on the title. Say which it was.
 
-**With no key**, use the vidIQ MCP instead — it needs no key and costs
-5 credits a call:
+Without a transcript the beat shape is a guess from the title, and the
+card records that. If he says how many beats he counted, pass `--beats`.
 
-- `vidiq_outliers` with `contentType="short"`, `keyword=<niche>`,
-  `minViews=1000000`, `publishedWithin="oneYear"`, `limit=25`
-- Write the results to a JSON array with the fields `discover.py` emits
-  (`id, title, description, channel, channel_id, views, subscribers,
-  seconds, outlier, published`), then:
-  `python3 tools/proven/run.py discover "<niche>" --source found.json`
+**If he asks you to search instead**, `run.py discover "<niche>"` uses the
+YouTube Data API when a key is available (10k units a day, `search.list`
+costs 100, responses cached 24h); with no key use the vidIQ MCP
+`vidiq_outliers` (5 credits, `contentType="short"`, `minViews=1000000`),
+write the rows to JSON with the fields `discover.py` emits, and pass
+`--source found.json`. Screen out re-upload farms: engagement under ~1%,
+or the same title several times from one channel.
 
 Rank by outlier score (views ÷ subscribers) first, views second. A 3M-view
 Short on a 20K-sub channel beats a 3M-view Short on a 10M-sub channel,
@@ -39,15 +45,9 @@ because that means the format won rather than the channel.
 
 ## Step 2 — format cards
 
-`discover` already writes `formats/<video_id>.json` for the top 5 and
-prints each card's hook type, beat count, timing and ending. Transcripts
-come from `youtube-transcript-api`; if that fails for a video, fall back to
-`vidiq_video_transcript` (5 credits), and if that fails too the card is
-built from the title and description and records that in
-`transcript_source`. Say which was used.
-
-The `formats/` library accumulates, so later runs can reuse a winning
-skeleton without searching again. Check it before spending any quota.
+Cards land in `formats/<video_id>.json` with hook type, beat count,
+per-beat seconds, pace and ending. The `formats/` library accumulates, so
+check it before searching or spending anything.
 
 ## Step 3 — write the new script (you do this; no template)
 
@@ -102,15 +102,36 @@ video, its audio, its music or its thumbnail.
 
 ## Step 5 — render and package
 
+**Rodney records the voice.** Pass what he sends with `--vo`:
+
 ```
-python3 tools/proven/run.py build script.json --image-dir <folder>
+python3 tools/proven/run.py build script.json --image-dir <folder> --vo <read>
 ```
 
-Voices each beat separately with edge-tts `en-US-GuyNeural`, measures each
-beat's real length and holds that beat's image for exactly that long (not
-an even split), burns captions, renders 1080x1920, and writes to
-`output/proven/<date>_<topic>/`: `final.mp4`, `report.md`, `upload.txt`.
-It copies the MP4 to `~/storage/downloads/` when that exists.
+`--vo` takes either shape:
+
+- **a folder of one file per beat**, sorted in beat order — nothing is
+  inferred, each file's length *is* its beat's length. Prefer this, and
+  ask for it this way when he offers a choice.
+- **one file of the whole read** — the beat boundaries are found in it by
+  energy envelope, stable speech-run detection and the same pace-banded
+  DP the Dreadline aligner uses. Interior boundaries land within ~25 ms
+  when there is a breath between beats.
+
+It **refuses** rather than guess: too few separable stretches of speech
+for the beat count, the wrong number of files, or no split that puts every
+beat at a rate a person can produce (0.10–0.45 s/syllable). A refusal
+prints what it saw. Fix the input and run again; never force it through.
+
+Send the script text to Rodney *before* he records, so he reads the beats
+in order with a clear breath between them.
+
+With no `--vo` it falls back to edge-tts `en-US-GuyNeural`, free, for a
+draft he can check before recording.
+
+Either way each image is held for its beat's measured length, captions are
+burned, output is 1080x1920, and `output/proven/<date>_<topic>/` gets
+`final.mp4`, `report.md` and `upload.txt`.
 
 ## Finish
 
