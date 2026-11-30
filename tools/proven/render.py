@@ -95,8 +95,12 @@ def render(beats: list[dict], images: list[str], out_path: str,
         fit_image_to_canvas(img, fitted, cfg.WIDTH, cfg.HEIGHT,
                             mode=getattr(cfg, "FIT_MODE", "cover"))
         kb = str(build / f"kb_{i:02d}.mp4")
+        # A beat may name its own move. A frame whose content is text the
+        # viewer has to read wants "hold": any drift resamples every glyph
+        # every frame and makes small type crawl.
         ken_burns_segment(fitted, dur, kb, cfg,
-                          motion=MOTIONS[i % len(MOTIONS)],
+                          motion=beats[i].get("motion")
+                          or MOTIONS[i % len(MOTIONS)],
                           build_dir=str(build), tag=f"kb_{i:02d}")
         if captions:
             cap_png = str(build / f"cap_{i:02d}.png")
