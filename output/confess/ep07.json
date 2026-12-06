@@ -3,10 +3,29 @@
   "title": "It Hasn't Said a Word",
   "character": "crisp",
   "beats": [
-    {"text": "The air fryer hasn't said one word since it got here.", "motion": "push_in", "pause": 0.45},
-    {"text": "Not hello. Not thanks for the counter space. Nothing.", "shot": "airfryer", "motion": "hold", "pause": 0.55},
-    {"text": "You know what's quiet? Guilty things.", "pause": 0.5},
-    {"text": "And Beeper agrees with me. Beeper has never agreed with anyone.", "shot": "beeper", "pause": 0.5},
-    {"text": "See?", "pause": 0.7}
+    {
+      "text": "The air fryer hasn't said one word since it got here.",
+      "motion": "push_in",
+      "pause": 0.45
+    },
+    {
+      "text": "Not hello. Not thanks for the counter space. Nothing. I've been counting.",
+      "shot": "airfryer",
+      "motion": "hold",
+      "pause": 0.55
+    },
+    {
+      "text": "You know what's quiet? Guilty things.",
+      "pause": 0.5
+    },
+    {
+      "text": "And Beeper agrees with me. Beeper has never agreed with anyone.",
+      "shot": "beeper",
+      "pause": 0.5
+    },
+    {
+      "text": "See?",
+      "pause": 0.7
+    }
   ]
 }

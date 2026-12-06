@@ -3,10 +3,30 @@
   "title": "I See You at 2 A.M.",
   "character": "frank",
   "beats": [
-    {"text": "I'm the fridge. I see you at 2 a.m.", "motion": "push_in", "pause": 0.4},
-    {"text": "Door open four minutes. Cheese eaten straight off the block. Standing there like I'm gonna change.", "pause": 0.45},
-    {"text": "I don't judge. I keep records.", "pause": 0.5},
-    {"text": "Your roommate's yogurt? I know. And he's starting to ask questions.", "pause": 0.5},
-    {"text": "Close the door.", "pause": 0.7}
+    {
+      "text": "I'm the fridge. I see you at 2 a.m.",
+      "motion": "push_in",
+      "pause": 0.4
+    },
+    {
+      "text": "Door open four minutes. Cheese eaten straight off the block.",
+      "pause": 0.3
+    },
+    {
+      "text": "Standing there like I'm gonna change.",
+      "pause": 0.55
+    },
+    {
+      "text": "I don't judge. I keep records.",
+      "pause": 0.5
+    },
+    {
+      "text": "Your roommate's yogurt? I know. He's starting to ask questions.",
+      "pause": 0.5
+    },
+    {
+      "text": "Close the door.",
+      "pause": 0.7
+    }
   ]
 }
