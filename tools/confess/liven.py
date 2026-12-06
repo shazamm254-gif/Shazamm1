@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the cast talk, without regenerating a single frame of art.
+"""Bring a hero still to life, without regenerating a frame of art.
 
 A hero still with a voice over it is a photograph with a voice over it.
 What sells a talking object is the one thing the still cannot do: the
@@ -25,6 +25,16 @@ inside a line, which is most of what makes it look deliberate.
 
 Openness is smoothed with a short attack and a slower release. Jaws have
 mass; following the raw envelope sample-for-sample chatters.
+
+The smoke gets the same treatment, for a harder reason. Everything else
+in these frames is allowed to be still -- a toaster at rest looks like a
+toaster at rest -- but smoke cannot be. A frozen plume is the one thing
+in the picture the eye refuses, because nothing it knows about smoke
+permits it. So the plume is warped by a wave that travels up it: the
+sway is zero where it leaves the slot and widest at the top, and its
+phase lags with height, which is what makes it read as rising rather
+than wagging. It is sampled with linear interpolation, since smoke
+shifted in whole pixels judders.
 """
 
 from __future__ import annotations
@@ -46,6 +56,12 @@ MOUTHS = {
     "beeper":   (330, 760, 1120, 120, 26),
     "mike":     (560, 800,  985, 110, 22),
     "airfryer": None,                        # has no mouth, and must not grow one
+}
+
+# character -> (x0, x1, y_top, y_base, max sway px, seconds per cycle)
+# The plume only. y_base is where it leaves the object and must not move.
+SMOKE = {
+    "crisp": (540, 880, 20, 605, 15.0, 5.5),
 }
 
 
@@ -117,13 +133,18 @@ def open_mouth(base: np.ndarray, spec, amount: float) -> np.ndarray:
 
 
 def animate(still: str, wav: str, seconds: float, character: str, out_mp4: str,
-            zoom_to: float = 1.045) -> str:
-    """Render the talking shot: mouth on the audio, plus a slow push in."""
+            zoom_to: float = 1.045, talk: bool = True) -> str:
+    """Render the shot: mouth on the audio, smoke adrift, slow push in.
+
+    `talk` is False on a cutaway -- the character is on screen while
+    someone else speaks, so their mouth stays shut while their smoke,
+    which answers to physics rather than to dialogue, keeps moving."""
     img = Image.open(still).convert("RGB").resize((W, H), Image.LANCZOS)
     base = np.asarray(img)
     n = max(1, int(round(seconds * FPS)))
     amp = envelope(wav, n)
-    spec = MOUTHS.get(character)
+    spec = MOUTHS.get(character) if talk else None
+    smoke = SMOKE.get(character)
 
     p = subprocess.Popen(
         ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -133,6 +154,8 @@ def animate(still: str, wav: str, seconds: float, character: str, out_mp4: str,
 
     for i in range(n):
         frame = open_mouth(base, spec, float(amp[i]))
+        if smoke is not None:
+            frame = drift_smoke(frame, smoke, i / FPS)
         z = 1.0 + (zoom_to - 1.0) * (i / max(n - 1, 1))
         if z > 1.0005:
             cw, ch = int(W / z), int(H / z)
@@ -146,3 +169,45 @@ def animate(still: str, wav: str, seconds: float, character: str, out_mp4: str,
     if p.wait() != 0:
         raise RuntimeError("ffmpeg failed encoding the talking shot")
     return out_mp4
+
+
+def _feather(n: int, edge: int) -> np.ndarray:
+    """1 in the middle, easing to 0 over `edge` samples at each end, so a
+    warped region has no seam against the untouched pixels around it."""
+    m = np.ones(n, dtype=np.float32)
+    e = max(1, min(edge, n // 2))
+    ramp = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, e, dtype=np.float32))
+    m[:e] = ramp
+    m[-e:] = ramp[::-1]
+    return m
+
+
+def drift_smoke(base: np.ndarray, spec, t: float) -> np.ndarray:
+    """Sway the plume. Horizontal displacement only, growing with height."""
+    if spec is None:
+        return base
+    x0, x1, y_top, y_base, max_amp, period = spec
+    out = base.copy()
+    region = base[y_top:y_base, x0:x1].astype(np.float32)
+    rh, rw = region.shape[:2]
+
+    # height 0 at the slot, 1 at the top of the plume
+    y = np.arange(rh, dtype=np.float32)[:, None]
+    h = 1.0 - (y / max(rh - 1, 1))
+    amp = max_amp * (h ** 1.4)
+
+    # phase lags with height, so the wave travels upward instead of wagging
+    ph = 2 * np.pi * (t / period) - 2.2 * np.pi * h
+    dx = amp * np.sin(ph) + 0.45 * amp * np.sin(ph * 0.47 + 1.1)
+
+    cols = np.arange(rw, dtype=np.float32)[None, :]
+    src = np.clip(cols + dx, 0, rw - 1.001)
+    i0 = src.astype(np.int32)
+    frac = (src - i0)[..., None]
+    rows = np.arange(rh)[:, None]
+    warped = region[rows, i0] * (1 - frac) + region[rows, i0 + 1] * frac
+
+    mask = (_feather(rw, 60)[None, :] * _feather(rh, 50)[:, None])[..., None]
+    blended = region * (1 - mask) + warped * mask
+    out[y_top:y_base, x0:x1] = np.clip(blended, 0, 255).astype(np.uint8)
+    return out

@@ -31,7 +31,7 @@ from pipeline.config import Config  # noqa: E402
 from voice import EdgeTTSProvider  # noqa: E402
 
 import captions as cap  # noqa: E402
-import mouth as mth  # noqa: E402
+import liven as lv  # noqa: E402
 
 CAST = {
     "crisp":    ("en-GB-SoniaNeural",       "-8%",  "-8Hz"),
@@ -86,8 +86,8 @@ def build(spec_path: str) -> dict:
         # The speaker's mouth moves on their own audio. A cutaway does not:
         # on beat 3 Crisp is still talking while we look at the air fryer,
         # and an air fryer that mouthed along would give away that it can.
-        if shot == who and mth.MOUTHS.get(shot):
-            mth.animate(fitted, pad, d, shot, kb)
+        if lv.MOUTHS.get(shot) or lv.SMOKE.get(shot):
+            lv.animate(fitted, pad, d, shot, kb, talk=(shot == who))
         else:
             ken_burns_segment(fitted, d, kb, cfg,
                               motion=b.get("motion", "static_drift"),
