@@ -1,0 +1,125 @@
+HOUSEHOLD OBJECTS CONFESS - CHARACTER IMAGE PROMPTS
+Six complete prompts. Paste one whole block per image. 9:16 vertical.
+
+Change from last time: every prompt now says the object FILLS MOST OF THE
+FRAME. Last set, Spin came out as a wide shot and Mike was cropped off
+centre, so they looked like a different show from Crisp and Frank.
+
+Generate each ONCE. Reuse that same still in every episode forever.
+
+
+================================================================
+1. CRISP - TOASTER
+================================================================
+A polished chrome two-slot toaster with a face formed from its own
+hardware: eyes are its two round browning dials, heavy-lidded and
+affronted; the mouth is the long horizontal toast slot curved into a
+tight wounded sneer. Body tilted slightly back as if offended. One thin
+wisp of smoke rising. Chrome catching the kitchen in warped reflections.
+Cinematic 3D character render, photoreal materials. The object fills most
+of the frame, centred, shot straight on at its own eye level, 50mm lens,
+shallow depth of field. Night-time domestic kitchen behind, very dark and
+far out of focus. One warm practical light from camera left, cool rim
+light along the right edge. Matte filmic grade, fine grain, vertical 9:16.
+No text, no hands, no people, no cartoon stick-on eyes.
+
+
+================================================================
+2. FRANK - FRIDGE
+================================================================
+A heavy older cream-coloured refrigerator framed close on its upper half,
+face formed from its own hardware: eyes are two round thermostat dials set
+high on the door, half-lidded and unimpressed; the mouth is the long
+chrome door handle set in a flat patient line. Faint cold interior light
+leaking around the door seal. Scuffed enamel, one old magnet.
+Cinematic 3D character render, photoreal materials. The object fills most
+of the frame, centred, shot straight on at its own eye level, 50mm lens,
+shallow depth of field. Night-time domestic kitchen behind, very dark and
+far out of focus. One warm practical light from camera left, cool rim
+light along the right edge. Matte filmic grade, fine grain, vertical 9:16.
+No text, no hands, no people, no cartoon stick-on eyes.
+
+
+================================================================
+3. SPIN - WASHING MACHINE        <-- REDO THIS ONE
+================================================================
+A white front-loading washing machine, framed close so the machine fills
+the frame. Its round glass drum door is one enormous unblinking eye - the
+glass is the eyeball, a single white sock pressed against the inside of it
+like a slow-moving pupil. Directly above the door, the row of control
+dials is sculpted into a heavy frowning brow ridge that overhangs the eye.
+Below the door, the detergent drawer is pulled slightly open into a narrow
+smug smile. A cyclops face, one eye only.
+Cinematic 3D character render, photoreal materials. Centred, shot straight
+on at its own eye level, 50mm lens, shallow depth of field. Night-time
+domestic kitchen behind, very dark and far out of focus. One warm
+practical light from camera left, cool rim light along the right edge.
+Matte filmic grade, fine grain, vertical 9:16. No text, no hands, no
+people, no cartoon stick-on eyes.
+
+
+================================================================
+4. BEEPER - SMOKE DETECTOR
+================================================================
+A round white ceiling smoke detector seen from directly below, face formed
+from its own hardware: two small bright LED eyes wide open and darting;
+the thin vent slots form a tense grimace; the round test button sits
+between them like a furrowed brow. Body tilted a few degrees off its mount
+as if leaning in to listen. Dark ceiling around it.
+Cinematic 3D character render, photoreal materials. The object fills most
+of the frame, centred, 50mm lens, shallow depth of field. Night-time
+domestic kitchen far below, very dark and far out of focus. One warm
+practical light from camera left, cool rim light along the right edge.
+Matte filmic grade, fine grain, vertical 9:16. No text, no hands, no
+people, no cartoon stick-on eyes.
+
+(Beeper is the one deliberate break from the shared angle - he lives on a
+ceiling, so looking up at him reads as correct, not inconsistent.)
+
+
+================================================================
+5. MIKE - MICROWAVE
+================================================================
+A boxy black countertop microwave with a face formed from its own
+hardware: eyes are two glowing segments of its digital clock display, wide
+and indignant; the long door-release handle below bends into an aggrieved
+open mouth. Interior light on behind the mesh window. Door very slightly
+ajar. Fingerprints on the keypad. The whole microwave is visible and
+centred, not cropped at the edges.
+Cinematic 3D character render, photoreal materials. The object fills most
+of the frame, centred, shot straight on at its own eye level, 50mm lens,
+shallow depth of field. Night-time domestic kitchen behind, very dark and
+far out of focus. One warm practical light from camera left, cool rim
+light along the right edge. Matte filmic grade, fine grain, vertical 9:16.
+No text, no hands, no people, no cartoon stick-on eyes.
+
+
+================================================================
+6. THE AIR FRYER
+================================================================
+A brand new matte black air fryer, pristine and unmarked, standing
+perfectly square to camera. It has NO EYES AND NO MOUTH - its only feature
+is one thin horizontal light bar across the control panel, glowing cold
+white. Basket handle squared and precisely aligned. Lit colder and cleaner
+than everything around it, casting a longer shadow than its size explains.
+Cinematic 3D character render, photoreal materials. The object fills most
+of the frame, centred, shot straight on at its own eye level, 50mm lens,
+shallow depth of field. Night-time domestic kitchen behind, very dark and
+far out of focus. Matte filmic grade, fine grain, vertical 9:16. No text,
+no hands, no people, no face of any kind.
+
+(It stays faceless on purpose. It says nothing until episode 10, so it
+must not have a readable expression.)
+
+
+================================================================
+WHAT TO REJECT
+================================================================
+- Cartoon eyes stuck on the front instead of made from the hardware
+- Any text or branding on the object
+- Visible hands or people
+- Two characters in one frame
+- Anything framed noticeably wider or tighter than the rest of the set
+
+One test for each: recognisable in one second, at phone size, sound off.
+If you have to look twice to tell Frank from Mike, generate it again.

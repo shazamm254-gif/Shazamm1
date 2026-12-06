@@ -1,0 +1,18 @@
+{
+  "slug": "ep01_burned_on_purpose",
+  "title": "I Burned Your Toast On Purpose",
+  "character": "crisp",
+  "beats": [
+    {"text": "I'm the toaster, and I burned your toast on purpose.",
+     "caption": "I BURNED YOUR TOAST ON PURPOSE",
+     "motion": "push_in", "pause": 0.3},
+    {"text": "Three years. Three years of golden brown, every morning.",
+     "motion": "static_drift", "pause": 0.35},
+    {"text": "Then you bring home... that.",
+     "shot": "airfryer", "motion": "push_in", "pause": 0.5},
+    {"text": "And I saw what you made in it last night. Toast.",
+     "caption": "TOAST.", "motion": "push_in", "pause": 0.45},
+    {"text": "Enjoy your crumbs.",
+     "motion": "static_drift", "pause": 0.6}
+  ]
+}

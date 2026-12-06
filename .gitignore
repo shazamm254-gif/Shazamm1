@@ -24,3 +24,8 @@ data/cache/
 formats/*.json
 output/
 data/transcripts/
+
+# ...but the Confess hero stills are the series' whole art budget and are
+# not reproducible: same prompt, different picture. They are tracked.
+!output/confess/cast/
+!output/confess/cast/**
