@@ -53,6 +53,43 @@ def still(name: str) -> str:
     raise SystemExit(f"no hero still for {name!r} in {CAST_DIR}")
 
 
+# Gentle compression ahead of loudnorm. Voices here differ in crest
+# factor more than in level: Mike is pushed +18% rate and +12Hz, which
+# makes him peaky, and he sat at -17.5 LUFS while already touching the
+# -2 dBTP ceiling -- no amount of gain lifts that. Ratio 4 at -24dB takes
+# him to -15.0. Ratio 5 made it WORSE, -15.5: flatten the peaks far
+# enough and loudnorm has nothing left to find.
+VOICE_CHAIN = ("acompressor=threshold=-24dB:ratio=4:attack=5:release=130:"
+               "makeup=5,alimiter=limit=0.79,")
+
+
+def normalise(src: str, dst: str, target: float = -14.0) -> str:
+    """Measure, then correct. loudnorm in one pass only approaches the
+    target; fed its own measurements it lands on it."""
+    import json as _json
+    import re as _re
+    probe = subprocess.run(
+        ["ffmpeg", "-nostats", "-v", "info", "-i", src, "-af",
+         VOICE_CHAIN + f"loudnorm=I={target}:TP=-2.0:LRA=11:print_format=json",
+         "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = _re.search(r"\{[^{}]*input_i[^{}]*\}", probe, _re.S)
+    if not m:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af",
+                        VOICE_CHAIN + f"loudnorm=I={target}:TP=-2.0:LRA=11",
+                        "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", dst],
+                       check=True)
+        return dst
+    d = _json.loads(m.group(0))
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", src, "-af",
+         VOICE_CHAIN + f"loudnorm=I={target}:TP=-2.0:LRA=11:"
+         f"measured_I={d['input_i']}:measured_TP={d['input_tp']}:"
+         f"measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:"
+         f"offset={d['target_offset']}:linear=true",
+         "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", dst], check=True)
+    return dst
+
+
 def build(spec_path: str) -> dict:
     spec = json.loads(Path(spec_path).read_text())
     cfg = Config()
@@ -121,12 +158,17 @@ def build(spec_path: str) -> dict:
         silent = capped
         print(f"  captions: {len(words)} words synced")
 
+    # Two passes, because one cannot hit the target and these are binged.
+    # Single-pass loudnorm landed the five episodes between -13.9 and
+    # -17.5 LUFS: a 3.6 dB jump between one episode and the next, which a
+    # viewer hears as the next one being broken.
+    narr = normalise(narr, str(build_dir / "narr_n.wav"))
+
     out = out_dir / "final.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", narr,
                     "-map", "0:v", "-map", "1:a",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "19",
                     "-pix_fmt", "yuv420p",
-                    "-af", "loudnorm=I=-14:TP=-2.0:LRA=11",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                     "-shortest", "-movflags", "+faststart", str(out)], check=True)
 

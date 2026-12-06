@@ -47,14 +47,24 @@ from PIL import Image
 W, H = 1080, 1920
 FPS = 25
 
-# character -> (x0, x1, mouth seam y, band height, max drop in px)
-# Measured off each fitted 1080x1920 still.
+# character -> (x0, x1, (y at left, y at middle, y at right), band, max drop)
+#
+# Three y values, not one, because most of these mouths are not level.
+# Spin's smile climbs 130px from left to right and Mike's handle is a
+# dome; a flat seam on either cuts a straight dark line across solid
+# bodywork, which is what the first pass did. The seam is a quadratic
+# through the three points, so it follows the mouth the model drew.
+#
+# Every value measured off a grid laid over that character's own fitted
+# 1080x1920 still. Guessing these from memory is what broke three of
+# them: a seam 30px above Beeper's vent slot opened its gap on blank
+# plastic, and read as a ruled line across his face.
 MOUTHS = {
-    "crisp":    (265, 775, 1163, 150, 34),
-    "frank":    (230, 735, 1032, 130, 26),   # the handle; he barely moves, and should not
-    "spin":     (430, 900, 1395, 130, 26),
-    "beeper":   (330, 760, 1120, 120, 26),
-    "mike":     (560, 800,  985, 110, 22),
+    "crisp":    (265, 775, (1175, 1152, 1172), 150, 34),
+    "frank":    (230, 735, (1032, 1030, 1032), 130, 26),  # dead level, and he should barely move
+    "spin":     (420, 800, (1448, 1400, 1315), 120, 24),  # climbs hard to the right
+    "beeper":   (275, 740, (1168, 1142, 1158), 110, 22),
+    "mike":     (385, 790, (1015,  986, 1038), 120, 24),  # the handle's dome
     "airfryer": None,                        # has no mouth, and must not grow one
 }
 
@@ -101,34 +111,53 @@ def _taper(width: int) -> np.ndarray:
     return np.sin(t) ** 0.8
 
 
+def _seam(x0: int, x1: int, ys) -> np.ndarray:
+    """One y per column: the quadratic through the three measured points."""
+    yl, ym, yr = ys
+    t = np.linspace(0.0, 1.0, max(x1 - x0, 1))
+    return (yl * (1 - 3 * t + 2 * t * t)
+            + ym * (4 * t - 4 * t * t)
+            + yr * (-t + 2 * t * t))
+
+
 def open_mouth(base: np.ndarray, spec, amount: float) -> np.ndarray:
-    """Return a copy of `base` with the mouth opened by `amount` (0..1)."""
+    """Return a copy of `base` with the mouth opened by `amount` (0..1).
+
+    The band follows the seam column by column, so a mouth that climbs or
+    domes is opened along its own line instead of along a ruler.
+    """
     if spec is None or amount <= 0.004:
         return base
-    x0, x1, y, band, max_drop = spec
-    drop_col = (_taper(x1 - x0) * amount * max_drop)
+    x0, x1, ys, band, max_drop = spec
+    seam = _seam(x0, x1, ys)
+    drop = _taper(x1 - x0) * amount * max_drop          # (w,)
 
+    top = int(np.floor(seam.min()))
+    bot = int(np.ceil(seam.max())) + band + 1
+    top, bot = max(top, 0), min(bot, base.shape[0])
+    win = base[top:bot, x0:x1].astype(np.float32)       # (hw, w, 3)
+    hw, w = win.shape[0], win.shape[1]
+
+    off = (seam - top)[None, :]                          # seam, window-local
+    rows = np.arange(hw, dtype=np.float32)[:, None]
+    local = rows - off                                   # row within the band
+
+    inside = (local >= 0) & (local < band)
+    gap = inside & (local < drop[None, :])
+
+    denom = np.maximum(band - drop[None, :], 1.0)
+    src = (local - drop[None, :]) * (band / denom) + off
+    src_i = np.clip(np.rint(src), 0, hw - 1).astype(np.int32)
+    cols = np.arange(w)[None, :]
+    moved = win[src_i, cols]
+
+    shade = np.clip((drop[None, :] - local) / np.maximum(drop[None, :], 1.0), 0, 1)
+    dark = win * (1.0 - 0.85 * shade[..., None])
+
+    out_win = np.where(gap[..., None], dark,
+                       np.where(inside[..., None], moved, win))
     out = base.copy()
-    region = base[y:y + band, x0:x1].astype(np.float32)   # (band, w, 3)
-    bh = region.shape[0]
-
-    rows = np.arange(bh, dtype=np.float32)[:, None]        # (band, 1)
-    d = drop_col[None, :].astype(np.float32)               # (1, w)
-    # squash the band into [drop, band]: source row for each output row
-    denom = np.maximum(bh - d, 1.0)
-    src = (rows - d) * (bh / denom)
-    src_i = np.clip(np.rint(src), 0, bh - 1).astype(np.int32)
-
-    cols = np.arange(region.shape[1])[None, :]
-    moved = region[src_i, cols]                            # gather per column
-
-    # above the squashed band is the opened mouth: dark, with a soft lip
-    gap = rows < d
-    shade = np.clip((d - rows) / np.maximum(d, 1.0), 0, 1)[..., None]
-    dark = region * (1.0 - 0.93 * shade)
-    moved = np.where(gap[..., None], dark, moved)
-
-    out[y:y + band, x0:x1] = np.clip(moved, 0, 255).astype(np.uint8)
+    out[top:bot, x0:x1] = np.clip(out_win, 0, 255).astype(np.uint8)
     return out
 
 
