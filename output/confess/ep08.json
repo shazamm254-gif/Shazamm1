@@ -1,0 +1,12 @@
+{
+  "slug": "ep08_filed_a_report",
+  "title": "Someone Filed a Report",
+  "character": "spin",
+  "beats": [
+    {"text": "Word is, somebody filed a report about the socks.", "motion": "push_in", "pause": 0.5},
+    {"text": "Little guy on the ceiling.", "shot": "beeper", "pause": 0.55},
+    {"text": "Funny thing about reports, kid. Nobody reads 'em.", "pause": 0.5},
+    {"text": "But me? I remember who writes 'em.", "pause": 0.6},
+    {"text": "Fold your laundry. While you still can.", "pause": 0.7}
+  ]
+}

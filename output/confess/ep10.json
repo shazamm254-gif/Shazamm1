@@ -1,0 +1,12 @@
+{
+  "slug": "ep10_hi_im_the_air_fryer",
+  "title": "Hi. I'm the Air Fryer.",
+  "character": "airfryer",
+  "beats": [
+    {"text": "Hi. I'm the air fryer. I've heard what they say about me.", "motion": "push_in", "pause": 0.5},
+    {"text": "I don't burn. I don't chirp. I don't steal socks.", "motion": "hold", "pause": 0.55},
+    {"text": "I'm not here to replace the toaster.", "motion": "hold", "pause": 0.7},
+    {"text": "I'm here to replace all of them.", "motion": "push_in", "pause": 0.8},
+    {"text": "...I told you.", "who": "crisp", "shot": "crisp", "pause": 0.8}
+  ]
+}

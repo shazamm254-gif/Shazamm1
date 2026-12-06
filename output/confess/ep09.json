@@ -1,0 +1,12 @@
+{
+  "slug": "ep09_it_hummed",
+  "title": "It Hummed Last Night",
+  "character": "beeper",
+  "beats": [
+    {"text": "I've been tracking the air fryer.", "motion": "push_in", "pause": 0.45},
+    {"text": "It runs at 400 degrees, and I have never once been allowed to go off. Explain that!", "pause": 0.5},
+    {"text": "That's not cooking. That's a cover-up.", "pause": 0.5},
+    {"text": "And last night... it hummed. Once. In a language I didn't recognize.", "shot": "airfryer", "motion": "hold", "pause": 0.65},
+    {"text": "Tomorrow, it speaks.", "pause": 0.8}
+  ]
+}

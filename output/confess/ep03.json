@@ -1,0 +1,12 @@
+{
+  "slug": "ep03_sock_thief",
+  "title": "I Am the Sock Thief",
+  "character": "spin",
+  "beats": [
+    {"text": "I'm the washing machine. And yes, I take one sock. Every load.", "motion": "push_in", "pause": 0.4},
+    {"text": "You think that's an accident? That's a tax.", "pause": 0.5},
+    {"text": "Where do they go? Somewhere warm.", "pause": 0.5},
+    {"text": "The dryer handles distribution.", "pause": 0.5},
+    {"text": "Keep paying, and your favorite pair stays together.", "pause": 0.7}
+  ]
+}

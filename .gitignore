@@ -29,3 +29,8 @@ data/transcripts/
 # not reproducible: same prompt, different picture. They are tracked.
 !output/confess/cast/
 !output/confess/cast/**
+# Episode specs and the upload kit are source, not output: an episode is
+# reproducible from its spec and the cast, the rendered mp4 is not worth
+# storing, and the spec is the only record of which beats cut away to whom.
+!output/confess/*.json
+!output/confess/*.txt

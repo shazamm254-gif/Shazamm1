@@ -1,0 +1,12 @@
+{
+  "slug": "ep06_talking_about_me",
+  "title": "Mike's Been Talking About Me",
+  "character": "frank",
+  "beats": [
+    {"text": "So. Mike's been talking about me.", "motion": "push_in", "pause": 0.5},
+    {"text": "I keep things fresh. He makes things lukewarm and loud.", "shot": "mike", "pause": 0.5},
+    {"text": "You want to know how long that pasta's really been in here? ...Me neither.", "pause": 0.55},
+    {"text": "But I'll tell you this. I've never exploded a single egg.", "pause": 0.6},
+    {"text": "Team Frank, or Team Mike?", "pause": 0.7}
+  ]
+}
