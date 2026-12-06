@@ -26,10 +26,11 @@ sys.path.insert(0, str(ROOT / "tools" / "proven"))
 sys.path.insert(0, str(ROOT / "tools" / "render_pipeline"))
 
 from pipeline.assemble import (concat_segments, ffprobe_duration,  # noqa: E402
-                               fit_image_to_canvas, ken_burns_segment,
-                               overlay_caption, render_caption_png)
+                               fit_image_to_canvas, ken_burns_segment)
 from pipeline.config import Config  # noqa: E402
 from voice import EdgeTTSProvider  # noqa: E402
+
+import captions as cap  # noqa: E402
 
 CAST = {
     "crisp":    ("en-GB-SoniaNeural",       "-8%",  "-8Hz"),
@@ -59,6 +60,7 @@ def build(spec_path: str) -> dict:
     build_dir.mkdir(parents=True, exist_ok=True)
 
     parts, durations, segs = [], [], []
+    words, clock = [], 0.0
     for i, b in enumerate(spec["beats"]):
         who = b.get("who", spec["character"])
         shot = b.get("shot", who)          # who is on screen, if not the speaker
@@ -83,14 +85,12 @@ def build(spec_path: str) -> dict:
         ken_burns_segment(fitted, d, kb, cfg, motion=b.get("motion", "static_drift"),
                           build_dir=str(build_dir), tag=f"k{i}")
 
-        if b.get("caption"):
-            png = str(build_dir / f"c{i}.png")
-            render_caption_png(b["caption"], png, cfg.WIDTH, cfg.HEIGHT, cfg)
-            seg = str(build_dir / f"s{i}.mp4")
-            overlay_caption(kb, png, seg)
-        else:
-            seg = kb
-        segs.append(seg)
+        # Captions are word-synced across the whole episode, burned in one
+        # pass at the end, so a beat contributes its words and their times
+        # rather than a card of its own.
+        words.extend(cap.word_times(pad, b["text"], t0=clock))
+        clock += d
+        segs.append(kb)
         print(f"  {i+1}/{len(spec['beats'])}  {who:<9} {d:5.2f}s  {b['text'][:46]}")
 
     lst = build_dir / "a.txt"
@@ -102,6 +102,16 @@ def build(spec_path: str) -> dict:
 
     silent = str(build_dir / "v.mp4")
     concat_segments(segs, silent, str(build_dir / "v.txt"))
+
+    if words and spec.get("captions", True):
+        ass = cap.build_ass(words, str(build_dir / "caps.ass"))
+        capped = str(build_dir / "vcap.mp4")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", silent,
+                        "-vf", f"subtitles={ass}:fontsdir=/usr/share/fonts",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                        "-pix_fmt", "yuv420p", "-an", capped], check=True)
+        silent = capped
+        print(f"  captions: {len(words)} words synced")
 
     out = out_dir / "final.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", narr,
