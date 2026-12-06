@@ -31,6 +31,7 @@ from pipeline.config import Config  # noqa: E402
 from voice import EdgeTTSProvider  # noqa: E402
 
 import captions as cap  # noqa: E402
+import mouth as mth  # noqa: E402
 
 CAST = {
     "crisp":    ("en-GB-SoniaNeural",       "-8%",  "-8Hz"),
@@ -82,8 +83,15 @@ def build(spec_path: str) -> dict:
         fit_image_to_canvas(still(shot), fitted, cfg.WIDTH, cfg.HEIGHT,
                             mode=getattr(cfg, "FIT_MODE", "cover"))
         kb = str(build_dir / f"k{i}.mp4")
-        ken_burns_segment(fitted, d, kb, cfg, motion=b.get("motion", "static_drift"),
-                          build_dir=str(build_dir), tag=f"k{i}")
+        # The speaker's mouth moves on their own audio. A cutaway does not:
+        # on beat 3 Crisp is still talking while we look at the air fryer,
+        # and an air fryer that mouthed along would give away that it can.
+        if shot == who and mth.MOUTHS.get(shot):
+            mth.animate(fitted, pad, d, shot, kb)
+        else:
+            ken_burns_segment(fitted, d, kb, cfg,
+                              motion=b.get("motion", "static_drift"),
+                              build_dir=str(build_dir), tag=f"k{i}")
 
         # Captions are word-synced across the whole episode, burned in one
         # pass at the end, so a beat contributes its words and their times
