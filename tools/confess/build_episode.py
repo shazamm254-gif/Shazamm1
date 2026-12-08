@@ -45,6 +45,16 @@ CAST = {
     # its shots through the plain Ken Burns path, which is what a film of
     # photographs wants anyway.
     "narrator": ("en-US-AndrewNeural",      "-5%",  "+0Hz"),
+
+    # Cats Confess. Spread for separability in the first second with the
+    # sound low, same as the appliances: two male registers set apart, an
+    # aristocrat, a child voice, and the dog the only warm thing in it.
+    "mango":    ("en-US-RogerNeural",       "+12%", "+8Hz"),
+    "duchess":  ("en-US-AriaNeural",        "-12%", "-14Hz"),
+    "vincent":  ("en-US-ChristopherNeural", "-8%",  "-6Hz"),
+    "biscuit":  ("en-US-AnaNeural",         "+25%", "+30Hz"),
+    "terrence": ("en-US-AndrewNeural",      "-10%", "-14Hz"),
+    "dog":      ("en-US-BrianNeural",       "+6%",  "+0Hz"),
 }
 
 CAST_DIR = ROOT / "output" / "confess" / "cast"

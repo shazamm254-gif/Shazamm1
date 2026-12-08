@@ -1,0 +1,36 @@
+{
+  "slug": "ep07_not_a_threat",
+  "title": "I Don't Think It's A Threat",
+  "character": "mango",
+  "cast_dir": "output/cats/img",
+  "out_root": "output/cats",
+  "beats": [
+    {
+      "text": "Everyone's hiding and I don't know why.",
+      "motion": "push_in",
+      "pause": 0.5
+    },
+    {
+      "text": "The new thing is enormous, and warm, and it let me sit on it.",
+      "motion": "push_in",
+      "pause": 0.5,
+      "shot": "dog"
+    },
+    {
+      "text": "Vincent says it's a threat. Vincent lives on a fridge.",
+      "motion": "static_drift",
+      "pause": 0.55,
+      "shot": "vincent"
+    },
+    {
+      "text": "Duchess hasn't come downstairs in two days.",
+      "motion": "push_in",
+      "pause": 0.5
+    },
+    {
+      "text": "I don't think it's a threat. I think it's a bed.",
+      "motion": "static_drift",
+      "pause": 0.85
+    }
+  ]
+}

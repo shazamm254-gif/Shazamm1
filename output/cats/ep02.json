@@ -1,0 +1,34 @@
+{
+  "slug": "ep02_not_your_chair",
+  "title": "That Is Not Your Chair",
+  "character": "duchess",
+  "cast_dir": "output/cats/img",
+  "out_root": "output/cats",
+  "beats": [
+    {
+      "text": "That is not your chair.",
+      "motion": "push_in",
+      "pause": 0.6
+    },
+    {
+      "text": "That is the chair I permit you to use.",
+      "motion": "static_drift",
+      "pause": 0.5
+    },
+    {
+      "text": "I have watched four of you come and go in this house.",
+      "motion": "push_in",
+      "pause": 0.5
+    },
+    {
+      "text": "You are the loudest, and you have the worst taste in music.",
+      "motion": "static_drift",
+      "pause": 0.55
+    },
+    {
+      "text": "But you are warm. So you may stay.",
+      "motion": "push_in",
+      "pause": 0.8
+    }
+  ]
+}

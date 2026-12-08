@@ -1,0 +1,34 @@
+{
+  "slug": "ep05_fed_at_seven",
+  "title": "I Was Fed At Seven",
+  "character": "terrence",
+  "cast_dir": "output/cats/img",
+  "out_root": "output/cats",
+  "beats": [
+    {
+      "text": "I was fed at seven.",
+      "motion": "push_in",
+      "pause": 0.6
+    },
+    {
+      "text": "I have informed the household that I was not.",
+      "motion": "static_drift",
+      "pause": 0.55
+    },
+    {
+      "text": "Your partner fed me at eight. Your mother fed me at nine.",
+      "motion": "push_in",
+      "pause": 0.5
+    },
+    {
+      "text": "Nobody in this family compares notes. That is not my problem.",
+      "motion": "static_drift",
+      "pause": 0.6
+    },
+    {
+      "text": "I am not fat. I am diversified.",
+      "motion": "push_in",
+      "pause": 0.85
+    }
+  ]
+}

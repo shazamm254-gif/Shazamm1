@@ -1,0 +1,35 @@
+{
+  "slug": "ep06_something_arrived",
+  "title": "Something Has Arrived",
+  "character": "vincent",
+  "cast_dir": "output/cats/img",
+  "out_root": "output/cats",
+  "beats": [
+    {
+      "text": "Something has arrived.",
+      "motion": "push_in",
+      "pause": 0.6
+    },
+    {
+      "text": "It came in a crate. It has been here four hours.",
+      "motion": "static_drift",
+      "pause": 0.5
+    },
+    {
+      "text": "It has smiled at me eleven times.",
+      "motion": "hold",
+      "pause": 0.55,
+      "shot": "dog"
+    },
+    {
+      "text": "Nothing smiles eleven times. Not without a reason.",
+      "motion": "push_in",
+      "pause": 0.6
+    },
+    {
+      "text": "I have moved to the top of the fridge. I will report from there.",
+      "motion": "static_drift",
+      "pause": 0.8
+    }
+  ]
+}

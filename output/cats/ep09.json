@@ -1,0 +1,37 @@
+{
+  "slug": "ep09_hasnt_said_anything",
+  "title": "It Hasn't Said Anything",
+  "character": "biscuit",
+  "cast_dir": "output/cats/img",
+  "out_root": "output/cats",
+  "beats": [
+    {
+      "text": "It hasn't said anything. Not one word!",
+      "motion": "push_in",
+      "pause": 0.4
+    },
+    {
+      "text": "I've asked it fourteen times. I sat on its face. Nothing.",
+      "motion": "hold",
+      "pause": 0.45,
+      "shot": "dog"
+    },
+    {
+      "text": "Terrence says it can't talk. Terrence also says he isn't fat.",
+      "motion": "static_drift",
+      "pause": 0.5,
+      "shot": "terrence"
+    },
+    {
+      "text": "It just looks at us. All day. With its whole face.",
+      "motion": "hold",
+      "pause": 0.55,
+      "shot": "dog"
+    },
+    {
+      "text": "I think it's about to say something, and I'm going to be here when it does.",
+      "motion": "push_in",
+      "pause": 0.9
+    }
+  ]
+}

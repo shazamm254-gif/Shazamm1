@@ -66,6 +66,11 @@ MOUTHS = {
     "beeper":   (275, 740, (1168, 1142, 1158), 110, 22),
     "mike":     (385, 790, (1015,  986, 1038), 120, 24),  # the handle's dome
     "airfryer": None,                        # has no mouth, and must not grow one
+
+    # Cats Confess: deliberately absent until each still exists and has
+    # been measured on a grid. Guessing these is exactly what put Beeper's
+    # seam 30px above his vent slot. Until they are measured the cats
+    # render through the Ken Burns path, which looks fine and is honest.
 }
 
 # character -> (x0, x1, y_top, y_base, max sway px, seconds per cycle)

@@ -1,0 +1,34 @@
+{
+  "slug": "ep04_not_slept",
+  "title": "I Have Not Slept",
+  "character": "biscuit",
+  "cast_dir": "output/cats/img",
+  "out_root": "output/cats",
+  "beats": [
+    {
+      "text": "I have not slept since Tuesday!",
+      "motion": "push_in",
+      "pause": 0.4
+    },
+    {
+      "text": "There's a thing under the sofa. I think about it constantly.",
+      "motion": "static_drift",
+      "pause": 0.4
+    },
+    {
+      "text": "I bit your ankle. I don't know why. My body did it.",
+      "motion": "push_in",
+      "pause": 0.4
+    },
+    {
+      "text": "I ran up the curtains. I'm up here now. This was not a plan.",
+      "motion": "static_drift",
+      "pause": 0.5
+    },
+    {
+      "text": "Can you get me down. Please.",
+      "motion": "push_in",
+      "pause": 0.8
+    }
+  ]
+}

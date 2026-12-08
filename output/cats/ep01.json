@@ -1,0 +1,34 @@
+{
+  "slug": "ep01_off_the_table",
+  "title": "I Knocked It Off The Table",
+  "character": "mango",
+  "cast_dir": "output/cats/img",
+  "out_root": "output/cats",
+  "beats": [
+    {
+      "text": "I knocked it off the table.",
+      "motion": "push_in",
+      "pause": 0.55
+    },
+    {
+      "text": "I made eye contact first. That was the point.",
+      "motion": "static_drift",
+      "pause": 0.5
+    },
+    {
+      "text": "I don't know what it was. I don't know what it did.",
+      "motion": "static_drift",
+      "pause": 0.45
+    },
+    {
+      "text": "I know it was near an edge.",
+      "motion": "push_in",
+      "pause": 0.6
+    },
+    {
+      "text": "Edges are a decision.",
+      "motion": "static_drift",
+      "pause": 0.8
+    }
+  ]
+}
