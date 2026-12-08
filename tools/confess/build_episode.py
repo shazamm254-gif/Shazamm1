@@ -142,7 +142,8 @@ def build(spec_path: str) -> dict:
         # Captions are word-synced across the whole episode, burned in one
         # pass at the end, so a beat contributes its words and their times
         # rather than a card of its own.
-        words.extend(cap.word_times(pad, b["text"], t0=clock))
+        if b.get("caption", True):
+            words.extend(cap.word_times(pad, b["text"], t0=clock))
         clock += d
         segs.append(kb)
         print(f"  {i+1}/{len(spec['beats'])}  {who:<9} {d:5.2f}s  {b['text'][:46]}")

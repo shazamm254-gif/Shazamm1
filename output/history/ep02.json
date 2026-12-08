@@ -1,0 +1,25 @@
+{
+  "slug": "ep02_gas_that_cannot_burn",
+  "title": "Built For A Gas That Cannot Burn",
+  "character": "narrator",
+  "cast_dir": "output/history/img2",
+  "out_root": "output/history",
+  "beats": [
+    {"text": "The Hindenburg was built for a gas that cannot burn.",
+     "shot": "ship", "motion": "push_in", "pause": 0.5},
+    {"text": "Helium. Inert, completely safe, and almost all of it lay under American soil.",
+     "shot": "cylinders", "motion": "static_drift", "pause": 0.45},
+    {"text": "America had made it a strategic material, and would not sell it to Germany.",
+     "shot": "card_strategic", "motion": "hold", "caption": false, "pause": 0.6},
+    {"text": "So the engineers rebuilt her for hydrogen.",
+     "shot": "ship", "motion": "pan_left_right", "pause": 0.45},
+    {"text": "Hydrogen was lighter. Cheaper. Any country could make its own.",
+     "shot": "cylinders", "motion": "push_in", "pause": 0.5},
+    {"text": "And it burns.",
+     "shot": "card_burns", "motion": "hold", "caption": false, "pause": 0.8},
+    {"text": "Thirty-six people died at Lakehurst, in nineteen thirty-seven.",
+     "shot": "ship_dark", "motion": "push_in", "pause": 0.8},
+    {"text": "What started that fire has never been agreed on. Why it could burn at all was never in question. The safe gas existed. It simply wasn't for sale.",
+     "shot": "ship_dark", "motion": "hold", "pause": 0.9}
+  ]
+}
