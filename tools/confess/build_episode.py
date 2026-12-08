@@ -40,17 +40,23 @@ CAST = {
     "beeper":   ("en-US-AnaNeural",         "+22%", "+30Hz"),
     "mike":     ("en-US-RogerNeural",       "+18%", "+12Hz"),
     "airfryer": ("en-US-AvaNeural",         "-8%",  "-2Hz"),
+    # Not a character: the documentary narrator for the history channel,
+    # measured and unhurried. Has no mouth line, so the builder renders
+    # its shots through the plain Ken Burns path, which is what a film of
+    # photographs wants anyway.
+    "narrator": ("en-US-AndrewNeural",      "-5%",  "+0Hz"),
 }
 
 CAST_DIR = ROOT / "output" / "confess" / "cast"
 
 
-def still(name: str) -> str:
+def still(name: str, cast_dir: Path | None = None) -> str:
+    d = cast_dir or CAST_DIR
     for ext in (".webp", ".jpg", ".png"):
-        p = CAST_DIR / f"{name}{ext}"
+        p = d / f"{name}{ext}"
         if p.exists():
             return str(p)
-    raise SystemExit(f"no hero still for {name!r} in {CAST_DIR}")
+    raise SystemExit(f"no still for {name!r} in {d}")
 
 
 # Gentle compression ahead of loudnorm. Voices here differ in crest
@@ -93,7 +99,10 @@ def normalise(src: str, dst: str, target: float = -14.0) -> str:
 def build(spec_path: str) -> dict:
     spec = json.loads(Path(spec_path).read_text())
     cfg = Config()
-    out_dir = ROOT / "output" / "confess" / spec["slug"]
+    # A spec may name its own image folder and output root, so a second
+    # channel reuses this builder instead of forking it.
+    cast_dir = Path(spec["cast_dir"]) if spec.get("cast_dir") else None
+    out_dir = ROOT / spec.get("out_root", "output/confess") / spec["slug"]
     build_dir = out_dir / "_build"
     build_dir.mkdir(parents=True, exist_ok=True)
 
@@ -117,7 +126,7 @@ def build(spec_path: str) -> dict:
         durations.append(d)
 
         fitted = str(build_dir / f"f{i}.png")
-        fit_image_to_canvas(still(shot), fitted, cfg.WIDTH, cfg.HEIGHT,
+        fit_image_to_canvas(still(shot, cast_dir), fitted, cfg.WIDTH, cfg.HEIGHT,
                             mode=getattr(cfg, "FIT_MODE", "cover"))
         kb = str(build_dir / f"k{i}.mp4")
         # The speaker's mouth moves on their own audio. A cutaway does not:
