@@ -66,10 +66,16 @@ class EdgeTTSProvider(TTSProvider):
         return out_path
 
 
-def get_voice(name: str = "edge", config=None) -> TTSProvider:
-    """edge (default, free) or anything the existing factory knows."""
+def get_voice(name: str = "edge", config=None, rate: str = "+0%") -> TTSProvider:
+    """edge (default, free) or anything the existing factory knows.
+
+    `rate` matters for PROVEN REMIX: the skeleton being copied includes
+    the source's words-per-second, and a stock read is far slower than a
+    punchy Shorts delivery. Without it a script written to the card's own
+    word counts lands half as long again as the card.
+    """
     if name in ("edge", "edge-tts", None):
-        return EdgeTTSProvider()
+        return EdgeTTSProvider(rate=rate)
     from pipeline.providers.tts import get_tts_provider
     from pipeline.config import Config
     return get_tts_provider(name, config or Config())

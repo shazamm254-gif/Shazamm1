@@ -1,0 +1,62 @@
+{
+  "topic": "the brake",
+  "title": "Your Card Removes The Brake, Not The Cost",
+  "titles": [
+    "Your Card Removes The Brake, Not The Cost",
+    "Why The Same Coffee Costs You More On Card",
+    "Nobody Spends More Because They Have More"
+  ],
+  "description": "Handing over cash hurts. That sting is a brake, and it arrives at the exact second you decide. A card doesn't remove the cost \u2014 it removes the brake.\n\nSource: Prelec & Simester, \"Always Leave Home Without It\", Marketing Letters 12 (2001), 5\u201312.",
+  "hashtags": [
+    "#moneypsychology",
+    "#personalfinance",
+    "#behavioraleconomics",
+    "#spendingless",
+    "#shorts"
+  ],
+  "source_card": "formats/raiLMUu6uzY.json",
+  "check_notes": [
+    "Prelec & Simester (2001) found bids roughly doubled when bidders were told to pay by card rather than cash, in sealed-bid auctions for Boston sports tickets. The paper's own figure is 'up to 100%'; secondary write-ups quote anything from 64% to 113%. The script therefore says 'substantially higher' and states no number.",
+    "Sources disagree on whether the bidders were MBA or undergraduate students. The script does not characterise them.",
+    "Claims circulating about fMRI evidence for the pain of paying are not from this paper and are not used here."
+  ],
+  "beats": [
+    {
+      "text": "Do you spend more when you pay by card than when you pay with cash?",
+      "caption": "CARD VERSUS CASH",
+      "image_prompt": "An open wallet on a dark slate surface, folded banknotes on one side and a plain unbranded card on the other, lit by a single hard light from the left. Moody editorial still life, deep shadows, cool teal and amber palette, shallow depth of field, no text, no hands.",
+      "check": false
+    },
+    {
+      "text": "Almost everyone does, and it isn't about access to money. Researchers ran real auctions. Same item, same bidders. On card, people bid substantially higher.",
+      "caption": "SAME ITEM. HIGHER BID.",
+      "image_prompt": "Two identical sealed envelopes side by side on a dark wooden table under a single overhead lamp, one slightly thicker than the other, deep shadows around them. Minimal editorial photography, cool palette, lots of negative space, no text, no people.",
+      "check": false
+    },
+    {
+      "text": "Handing over cash is unpleasant. You watch it go. A card hides that moment completely.",
+      "caption": "YOU WATCH CASH GO",
+      "image_prompt": "A single banknote caught mid-air falling away from the camera into darkness, motion blur on its edges, one hard rim light catching the paper. Cinematic, very dark background, cool palette, no hands, no text.",
+      "check": false
+    },
+    {
+      "text": "Economists call it the pain of paying. That sting is a brake, and it arrives at the exact second you decide. The only second it's useful. A card doesn't remove the cost. It removes the brake.",
+      "caption": "IT REMOVES THE BRAKE",
+      "image_prompt": "A worn metal brake pedal in deep shadow, a single shaft of cold light across it, the rest of the frame almost black. Extreme minimalism, cinematic still life, hard directional light, no text, no people, no car visible.",
+      "check": false
+    },
+    {
+      "text": "Which is why it shows up on what you buy without thinking. Coffee. Lunch. One more round.",
+      "caption": "SMALL THINGS, NOT RENT",
+      "image_prompt": "Three disposable coffee cups and a crumpled paper bag on a dark cafe counter at night, lit from one side, condensation on the surface. Moody editorial still life, muted teal palette, shallow focus, no text, no people.",
+      "check": false
+    },
+    {
+      "text": "You don't have to go back to cash. You have to put the brake back. One card for small spending, checked every Sunday. The sting arrives late instead of never.",
+      "caption": "PUT THE BRAKE BACK",
+      "image_prompt": "A single plain card lying alone on a dark desk beside a closed paper diary, one warm lamp from the left, long soft shadows, calm and resolved. Cinematic still life, warm amber and deep teal, shallow depth of field, no text, no hands.",
+      "check": false
+    }
+  ],
+  "voice_rate": "+20%"
+}

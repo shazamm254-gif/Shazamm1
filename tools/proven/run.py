@@ -135,7 +135,13 @@ def phase_build(script_path: str, image_dir: str | None, voice_name: str,
     slug = "".join(ch if ch.isalnum() else "_" for ch in spec["topic"].lower())[:40].strip("_")
     out_dir = OUT_ROOT / f"{date}_{slug}"
     build_dir = out_dir / "_build"
+    # Both of these, not just out_dir: load_images writes placeholder art
+    # into build_dir, and it is evaluated as an argument to render() --
+    # which is where build_dir used to be created. With images supplied
+    # the placeholder path is never taken, so this only broke on the one
+    # route that exists for when image generation is unavailable.
     out_dir.mkdir(parents=True, exist_ok=True)
+    build_dir.mkdir(parents=True, exist_ok=True)
 
     if voiceover:
         print(f"STEP 3  render (cut to the supplied read, {voiceover})")
@@ -149,7 +155,8 @@ def phase_build(script_path: str, image_dir: str | None, voice_name: str,
                          load_images(image_dir, len(beats), build_dir,
                                      [b.get("image_prompt", "") for b in beats]),
                          str(out_dir / "final.mp4"),
-                         get_voice(voice_name), str(build_dir),
+                         get_voice(voice_name, rate=spec.get("voice_rate", "+0%")),
+                     str(build_dir),
                          voiceover=voiceover, pause=pause)
     except vo_mod.CannotAlign as e:
         print(f"\nSTOPPED: {e}")
