@@ -67,10 +67,11 @@ MOUTHS = {
     "mike":     (385, 790, (1015,  986, 1038), 120, 24),  # the handle's dome
     "airfryer": None,                        # has no mouth, and must not grow one
 
-    # Cats Confess: deliberately absent until each still exists and has
-    # been measured on a grid. Guessing these is exactly what put Beeper's
-    # seam 30px above his vent slot. Until they are measured the cats
-    # render through the Ken Burns path, which looks fine and is honest.
+    # Cats Confess. Measured on a grid over each cat's own fitted still,
+    # one at a time, as the still arrives. A cat's seam bows upward in the
+    # middle -- the "m" under the nose -- so the middle y is the highest
+    # of the three, the opposite of Crisp's frown.
+    "vincent":  (428, 633, (1153, 1121, 1150), 95, 22),
 }
 
 # character -> (x0, x1, y_top, y_base, max sway px, seconds per cycle)
