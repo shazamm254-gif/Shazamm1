@@ -1,0 +1,19 @@
+{
+  "slug": "ep01_eleven_seconds",
+  "title": "He Wasn't Stronger",
+  "character": "announcer",
+  "cast_dir": "output/hero/img",
+  "out_root": "output/hero",
+  "beats": [
+    {"text": "They met on the roof, because the street below would not have survived it.",
+     "shot": "standoff", "motion": "push_in", "pause": 0.55},
+    {"text": "It opened with everything it had. He didn't move. He didn't swing back.",
+     "shot": "blast", "motion": "push_in", "pause": 0.5},
+    {"text": "That wasn't courage. The thing runs on what it burns, and it was burning fast.",
+     "shot": "blast", "motion": "pan_right_left", "pause": 0.55},
+    {"text": "He waited until it had spent almost all of it. Then he answered. Once.",
+     "shot": "counter", "motion": "push_in", "pause": 0.7},
+    {"text": "People will say he was stronger. He wasn't. He was just willing to be hit for eleven seconds longer than it could afford.",
+     "shot": "aftermath", "motion": "pull_out", "pause": 0.9}
+  ]
+}

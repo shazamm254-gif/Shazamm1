@@ -45,6 +45,9 @@ CAST = {
     # its shots through the plain Ken Burns path, which is what a film of
     # photographs wants anyway.
     "narrator": ("en-US-AndrewNeural",      "-5%",  "+0Hz"),
+    # Heavier than the history narrator: this one is over an action cut,
+    # and Andrew's warmth reads as the wrong genre against lightning.
+    "announcer": ("en-US-ChristopherNeural", "-4%",  "-4Hz"),
 
     # Cats Confess. Spread for separability in the first second with the
     # sound low, same as the appliances: two male registers set apart, an
