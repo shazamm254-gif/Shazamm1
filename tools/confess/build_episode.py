@@ -30,6 +30,8 @@ from pipeline.assemble import (concat_segments, ffprobe_duration,  # noqa: E402
 from pipeline.config import Config  # noqa: E402
 from voice import EdgeTTSProvider  # noqa: E402
 
+import vo as vocut  # noqa: E402
+
 import captions as cap  # noqa: E402
 import liven as lv  # noqa: E402
 
@@ -119,6 +121,22 @@ def build(spec_path: str) -> dict:
     build_dir = out_dir / "_build"
     build_dir.mkdir(parents=True, exist_ok=True)
 
+    # A real voice instead of the cast, when one has been recorded. The
+    # beats are then cut from the read rather than spoken into existence,
+    # which means the picture lengths come from a measurement of what the
+    # reader actually did -- including the pauses, so nothing is padded on
+    # top of them here. CAST is still consulted for `who`, and ignored.
+    supplied = None
+    if spec.get("voiceover"):
+        vp = Path(spec["voiceover"])
+        if not vp.is_absolute():
+            vp = ROOT / vp
+        if not vp.exists():
+            raise SystemExit(f"no voiceover at {vp}")
+        print(f"  voiceover: {vp}")
+        supplied = vocut.beat_audio(str(vp), spec["beats"], build_dir,
+                                    pause=spec.get("vo_pause"))
+
     parts, durations, segs = [], [], []
     words, clock = [], 0.0
     for i, b in enumerate(spec["beats"]):
@@ -126,14 +144,17 @@ def build(spec_path: str) -> dict:
         shot = b.get("shot", who)          # who is on screen, if not the speaker
         voice, rate, pitch = CAST[who]
 
-        wav = str(build_dir / f"a{i}.wav")
-        EdgeTTSProvider(voice, rate, pitch).synthesize(b["text"], wav)
-        # a short tail so lines do not run into each other
-        pad = str(build_dir / f"a{i}p.wav")
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav,
-                        "-af", f"apad=pad_dur={b.get('pause', 0.35)}",
-                        "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", pad],
-                       check=True)
+        if supplied:
+            pad = supplied[i]
+        else:
+            wav = str(build_dir / f"a{i}.wav")
+            EdgeTTSProvider(voice, rate, pitch).synthesize(b["text"], wav)
+            # a short tail so lines do not run into each other
+            pad = str(build_dir / f"a{i}p.wav")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav,
+                            "-af", f"apad=pad_dur={b.get('pause', 0.35)}",
+                            "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", pad],
+                           check=True)
         d = ffprobe_duration(pad)
         parts.append(pad)
         durations.append(d)

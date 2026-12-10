@@ -250,7 +250,7 @@ def lay_words(words, spans):
     return out
 
 
-def stable_runs(db, hop, lo=0.20, hi=0.95, step=0.05):
+def stable_runs(db, hop, lo=0.20, hi=0.95, step=0.05, min_count=1):
     """The run count that holds over the widest range of thresholds.
 
     A count that appears at one threshold and nowhere else is a
@@ -258,12 +258,23 @@ def stable_runs(db, hop, lo=0.20, hi=0.95, step=0.05):
     a read is the one that survives moving the threshold around, and on
     episode 2 that was twenty runs across every value from 0.20 to 0.65 --
     while eighteen, the number that happened to match the sentence count,
-    appeared at exactly one."""
+    appeared at exactly one.
+
+    Stability only decides between answers that could be right. A count
+    below `min_count` cannot carry the units being aligned -- one run for
+    five beats is not a reading of the audio, it is the detector declining
+    to find any boundary -- so those counts are dropped before the vote
+    rather than allowed to win it on width. A phone recording made in a
+    quiet room is exactly where this bites: the noise floor is so far
+    below the voice that the lowest thresholds already swallow every
+    pause, and that one-run answer holds over more of the scan than the
+    true structure does."""
     seen = {}
     for thr in np.arange(lo, hi, step):
         runs = speech_runs(db, hop, float(thr))
         seen.setdefault(len(runs), []).append((float(thr), runs))
-    best = max(seen.items(), key=lambda kv: (len(kv[1]), -kv[0]))
+    usable = {k: v for k, v in seen.items() if k >= min_count} or seen
+    best = max(usable.items(), key=lambda kv: (len(kv[1]), -kv[0]))
     mid = best[1][len(best[1]) // 2]
     return best[0], mid[0], mid[1], {k: len(v) for k, v in seen.items()}
 

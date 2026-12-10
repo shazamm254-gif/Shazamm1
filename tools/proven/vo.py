@@ -112,7 +112,7 @@ def split_single(audio: str, beats: list[dict], build: Path,
         runs = speech_runs(db, hop, below=35.0)
         thr_note = f"fixed pause {pause}s"
     else:
-        count, thr, runs, spread = stable_runs(db, hop)
+        count, thr, runs, spread = stable_runs(db, hop, min_count=len(beats))
         thr_note = (f"{count} speech runs, stable across the widest band of "
                     f"thresholds (chose {thr:.2f}); counts seen: "
                     f"{dict(sorted(spread.items()))}")
