@@ -34,3 +34,15 @@ data/transcripts/
 # storing, and the spec is the only record of which beats cut away to whom.
 !output/confess/*.json
 !output/confess/*.txt
+# Same rule for the other channels: the spec is source, the render is not.
+# The recorded voiceover is source too -- without it a spec that names one
+# cannot be rebuilt, and it is half a megabyte against a 13MB render.
+#
+# These negations do not take effect on their own: `output/` above excludes
+# the directory itself, so git never walks into it and never sees them.
+# They are the record of what belongs in version control; the files are
+# put there with `git add -f` once, after which they stay tracked.
+!output/hero/*.json
+!output/hero/*.txt
+!output/hero/vo/
+!output/hero/vo/**
