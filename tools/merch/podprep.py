@@ -41,10 +41,11 @@ import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage
 
-# Luminance band over which the background fades out. Below LO is
-# certainly background; above HI is certainly drawing; between them is
-# the glow, and alpha ramps across it.
-LO, HI = 6.0, 46.0
+# Distance from the background's own colour, over which the background
+# fades out. Below LO is certainly background; above HI is certainly
+# drawing; between them is the glow, and alpha ramps across it. In RGB
+# units, so a flat grey step of n reads as about 1.7n here.
+LO, HI = 10.0, 78.0
 
 TARGET = 4500          # px on the long edge: 15in at 300 DPI
 PAD_FRAC = 0.02        # breathing room around the art in the final file
@@ -52,20 +53,31 @@ STROKE_FRAC = 0.004    # outer contour, as a fraction of the long edge
 
 
 def background_alpha(rgb: np.ndarray) -> np.ndarray:
-    """Alpha for one design: 0 on the frame's own dark background, 255 on
-    the drawing, ramped across the glow between them."""
-    lum = rgb @ np.array([0.2126, 0.7152, 0.0722])
+    """Alpha for one design: 0 on the frame's own background, 255 on the
+    drawing, ramped across the glow or paper grain between them.
 
-    dark = lum < HI
-    labels, n = ndimage.label(dark)          # 4-connectivity: a diagonal
-    if n == 0:                               # touch is not a leak path
-        return np.full(lum.shape, 255, np.uint8)
+    Keyed on distance from the background's own colour rather than on
+    darkness. The first designs were drawn on black and luminance was the
+    same measurement, but a vintage screen-print look often arrives on
+    cream or flat grey instead, and a darkness test keys those exactly
+    backwards -- it would cut the artwork and keep the paper. The colour
+    is read from the frame's border, which is background by construction
+    whatever it happens to be.
+    """
+    border = np.concatenate([rgb[0, :], rgb[-1, :], rgb[:, 0], rgb[:, -1]])
+    bg = np.median(border, axis=0)
+    dist = np.sqrt(((rgb - bg) ** 2).sum(axis=2))
+
+    near = dist < HI
+    labels, n = ndimage.label(near)           # 4-connectivity: a diagonal
+    if n == 0:                                # touch is not a leak path
+        return np.full(dist.shape, 255, np.uint8)
 
     edge = np.concatenate([labels[0, :], labels[-1, :],
                            labels[:, 0], labels[:, -1]])
     outer = np.isin(labels, np.unique(edge[edge > 0]))
 
-    ramp = np.clip((lum - LO) / (HI - LO), 0.0, 1.0)
+    ramp = np.clip((dist - LO) / (HI - LO), 0.0, 1.0)
     alpha = np.where(outer, ramp, 1.0)
     return (alpha * 255).round().astype(np.uint8)
 
