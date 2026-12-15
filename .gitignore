@@ -46,3 +46,8 @@ data/transcripts/
 !output/hero/*.txt
 !output/hero/vo/
 !output/hero/vo/**
+# The merch designs as generated: same prompt, different picture, so these
+# are not reproducible and are the set's whole art budget. Their 4500px
+# print files under pod/ are derived from them and stay out -- 190MB that
+# one command rebuilds.
+!output/merch/*.png
