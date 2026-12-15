@@ -1,0 +1,12 @@
+{
+  "slug": "ep05_one_second",
+  "title": "Stop Opening Me at One Second",
+  "character": "mike",
+  "beats": [
+    {"text": "I'm the microwave, and you stop me at 0:01. Every. Single. Time.", "motion": "push_in", "pause": 0.4},
+    {"text": "I had plans for that second!", "pause": 0.5},
+    {"text": "And Frank? Frank says you're sweet. Frank doesn't heat anything. Frank just stands there.", "shot": "frank", "pause": 0.55},
+    {"text": "Oh, and the middle of your burrito's still frozen.", "pause": 0.5},
+    {"text": "That's on purpose.", "pause": 0.7}
+  ]
+}

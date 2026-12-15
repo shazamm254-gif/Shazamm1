@@ -1,0 +1,12 @@
+{
+  "slug": "ep04_three_am",
+  "title": "I Chirp at 3 A.M. On Purpose",
+  "character": "beeper",
+  "beats": [
+    {"text": "I'm the smoke detector, and I chirp at 3 a.m. on purpose.", "motion": "push_in", "pause": 0.4},
+    {"text": "Battery's fine. I just need you to know I'm awake.", "pause": 0.45},
+    {"text": "Because somebody in this kitchen is planning something.", "pause": 0.5},
+    {"text": "I've seen the smoke.", "shot": "crisp", "pause": 0.6},
+    {"text": "Go back to sleep.", "pause": 0.7}
+  ]
+}

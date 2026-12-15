@@ -1,0 +1,27 @@
+{
+  "slug": "ep01_fifty_three_minutes",
+  "title": "Pearl Harbor Was On A Radar Screen",
+  "character": "narrator",
+  "cast_dir": "output/history/img",
+  "out_root": "output/history",
+  "beats": [
+    {"text": "Pearl Harbor was on a radar screen fifty-three minutes before the first bomb fell.",
+     "shot": "radar", "motion": "push_in", "pause": 0.55},
+    {"text": "Two privates were running a set on the north shore of Oahu. Two minutes past seven in the morning.",
+     "shot": "soldiers", "motion": "static_drift", "pause": 0.4},
+    {"text": "Something appeared a hundred and thirty-seven miles out, moving fast. Bigger than anything they had ever tracked.",
+     "shot": "radar", "motion": "push_in", "pause": 0.5},
+    {"text": "They phoned it in.",
+     "shot": "phone", "motion": "push_in", "pause": 0.6},
+    {"text": "The room they called was nearly empty.",
+     "shot": "opsroom", "motion": "push_in", "pause": 0.55},
+    {"text": "The lieutenant who picked up had been in the job a matter of days, and had almost no training for it.",
+     "shot": "opsroom", "motion": "pan_left_right", "pause": 0.5},
+    {"text": "He knew American bombers were due in from the mainland that morning. So he told them not to worry about it.",
+     "shot": "cradle", "motion": "push_in", "pause": 0.7},
+    {"text": "At seven fifty-five, the first bomb fell.",
+     "shot": "ships", "motion": "static_drift", "pause": 0.8},
+    {"text": "Every inquiry afterwards cleared him. The radar worked. It did exactly what it was built to do. What didn't exist yet was anyone whose job it was to decide what the screen meant.",
+     "shot": "radar", "motion": "hold", "pause": 0.9}
+  ]
+}

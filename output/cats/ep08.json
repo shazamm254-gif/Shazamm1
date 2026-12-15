@@ -1,0 +1,35 @@
+{
+  "slug": "ep08_seen_this_before",
+  "title": "I Have Seen This Before",
+  "character": "duchess",
+  "cast_dir": "output/cats/img",
+  "out_root": "output/cats",
+  "beats": [
+    {
+      "text": "I have seen this before.",
+      "motion": "push_in",
+      "pause": 0.6
+    },
+    {
+      "text": "They bring something in. It is small. It is grateful.",
+      "motion": "static_drift",
+      "pause": 0.5,
+      "shot": "dog"
+    },
+    {
+      "text": "Then it is large, and it is in my chair.",
+      "motion": "push_in",
+      "pause": 0.55
+    },
+    {
+      "text": "I am not frightened of it.",
+      "motion": "static_drift",
+      "pause": 0.6
+    },
+    {
+      "text": "I am simply choosing to live upstairs now. Permanently.",
+      "motion": "push_in",
+      "pause": 0.85
+    }
+  ]
+}

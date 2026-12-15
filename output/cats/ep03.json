@@ -1,0 +1,34 @@
+{
+  "slug": "ep03_never_stuck",
+  "title": "I Was Never Stuck",
+  "character": "vincent",
+  "cast_dir": "output/cats/img",
+  "out_root": "output/cats",
+  "beats": [
+    {
+      "text": "I was never stuck.",
+      "motion": "push_in",
+      "pause": 0.55
+    },
+    {
+      "text": "I was considering my options.",
+      "motion": "static_drift",
+      "pause": 0.5
+    },
+    {
+      "text": "For forty minutes. In a drawer. I considered my options.",
+      "motion": "push_in",
+      "pause": 0.5
+    },
+    {
+      "text": "You came. You made that noise. You took a photograph.",
+      "motion": "static_drift",
+      "pause": 0.6
+    },
+    {
+      "text": "I will remember the photograph.",
+      "motion": "push_in",
+      "pause": 0.9
+    }
+  ]
+}

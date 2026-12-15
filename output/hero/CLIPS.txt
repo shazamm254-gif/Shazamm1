@@ -1,0 +1,94 @@
+HE WASN'T STRONGER — SCRIPT AND CLIP PROMPTS
+
+The video delivered uses the four stills with camera moves. If you want
+real animated clips instead, these are image-to-video prompts: feed each
+still in as the starting frame and paste the matching block.
+
+An image-to-video prompt describes MOTION ONLY. The still already carries
+the content, and re-describing the characters is how they drift - the
+cape changes colour, the star moves, the villain grows an extra horn.
+Say what moves, how the camera moves, and nothing else.
+
+Most i2v models give 4-6 seconds. The beats below run 5.4 to 10.0s, so
+the longer ones need two generations each, or the clip slowed slightly
+and the tail held. Beat 5 is the one that definitely needs two.
+
+
+================================================================
+THE SCRIPT  (37s, five beats)
+================================================================
+
+BEAT 1  (5.4s)  -- standoff
+They met on the roof, because the street below would not have survived it.
+
+BEAT 2  (7.2s)  -- the blast
+It opened with everything it had. He didn't move. He didn't swing back.
+
+BEAT 3  (7.0s)  -- the blast, held
+That wasn't courage. The thing runs on what it burns, and it was burning fast.
+
+BEAT 4  (7.7s)  -- the counter
+He waited until it had spent almost all of it. Then he answered. Once.
+
+BEAT 5  (10.0s) -- aftermath
+People will say he was stronger. He wasn't. He was just willing to be hit
+for eleven seconds longer than it could afford.
+
+
+================================================================
+CLIP 1 - STANDOFF  (from standoff.webp)
+================================================================
+Heavy rain falls in sheets across the frame. The blue cape lifts and
+ripples slowly in the wind. The dark figure's ragged wings drift and
+curl. The red cracks across its armour pulse faintly, once. A distant
+lightning flash briefly lights both figures from behind. Neither
+character moves from the spot. Camera pushes in very slowly.
+
+(Nobody attacks in this one. It is the held breath before it starts -
+resist any prompt that makes them lunge.)
+
+
+================================================================
+CLIP 2 - THE BLAST  (from blast.webp)
+================================================================
+Red energy streams continuously from the dark figure's outstretched hand
+and breaks against the blue hexagonal shield. Sparks spray outward from
+the point of impact in all directions. The shield flares brighter and its
+edges flicker. The hero's cape snaps backward in the blast wind. Rain
+blows sideways through the beam. Camera shakes slightly, handheld.
+
+
+================================================================
+CLIP 3 - THE COUNTER  (from counter.webp)
+================================================================
+Blue lightning erupts from the hero's fist at the point of contact and
+spreads across the dark figure's chest. The dark figure's head snaps back
+and its body recoils away from the impact. Fragments of black armour and
+debris fly outward. The red glow across its body flickers and dims. Rain
+scatters violently off the impact. Camera pushes in fast, then steadies.
+
+
+================================================================
+CLIP 4 - AFTERMATH  (from aftermath.webp)
+================================================================
+The red and blue explosion expands outward behind the hero, debris and
+embers flying away from its centre. The dark figure is thrown further
+backward and upward, limp. The hero stands still in the foreground, cape
+whipping hard in the blast wind, looking up. Rain falls through the
+light. Camera pulls back slowly and steadily.
+
+(The hero does NOT move or react. He has already finished. Stillness in
+the foreground against chaos behind him is the whole shot.)
+
+
+================================================================
+IF A CLIP COMES BACK WRONG
+================================================================
+- Characters morphing or changing design: the prompt described them.
+  Cut every descriptive word and leave only verbs.
+- Everything moving at once: name fewer things. Three moving elements
+  per clip is plenty.
+- The camera drifting off the characters: drop the camera instruction
+  entirely and let it sit still. A locked shot beats a wandering one.
+- Faces melting: crop tighter before generating, or hold the still and
+  animate only the effects around it.

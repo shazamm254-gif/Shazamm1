@@ -1,0 +1,41 @@
+{
+  "slug": "ep10_hi",
+  "title": "Hi.",
+  "character": "dog",
+  "cast_dir": "output/cats/img",
+  "out_root": "output/cats",
+  "beats": [
+    {
+      "text": "Hi.",
+      "motion": "push_in",
+      "pause": 0.9
+    },
+    {
+      "text": "I've been waiting to say that for a while. I didn't want to interrupt.",
+      "motion": "static_drift",
+      "pause": 0.55
+    },
+    {
+      "text": "I know all your names. Duchess hasn't come down in nine days. I keep her spot warm.",
+      "motion": "push_in",
+      "pause": 0.55
+    },
+    {
+      "text": "Mango sleeps on me. I pretend to be asleep so he doesn't move.",
+      "motion": "static_drift",
+      "pause": 0.6
+    },
+    {
+      "text": "I think you're all my family. I'm so glad I'm here.",
+      "motion": "push_in",
+      "pause": 0.9
+    },
+    {
+      "text": "...I may come downstairs.",
+      "motion": "push_in",
+      "pause": 0.9,
+      "shot": "duchess",
+      "who": "duchess"
+    }
+  ]
+}

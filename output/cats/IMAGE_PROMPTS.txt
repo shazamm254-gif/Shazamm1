@@ -1,0 +1,131 @@
+CATS CONFESS - CHARACTER IMAGE PROMPTS
+Six complete prompts. Paste one whole block per image. 9:16 vertical.
+Generate each ONCE. That still is reused in every episode forever.
+
+
+THE ONE THING THAT MATTERS MOST
+-------------------------------
+Every cat's MOUTH LINE must be clearly visible and catching the light -
+the seam where the lips meet below the nose, closed, in a defined line.
+
+That line is what I animate. Mike the microwave came out with his mouth
+as a black recess, and opening it barely showed on screen; his episode
+is the weakest of the ten because of it. A cat whose mouth is lost in
+shadow, hidden by fur, or open in the photo cannot be made to talk.
+
+If a generated cat looks lovely but you cannot clearly see the closed
+mouth line, reject it and run it again. Nothing else on this page is
+worth as much.
+
+
+================================================================
+1. MANGO - ORANGE TABBY
+================================================================
+A young orange tabby cat with wide amber eyes and a blank, guileless
+expression, ears slightly apart, head tilted a few degrees as though it
+has just done something and has not yet worked out why. Its closed mouth
+line is clearly visible below the nose, lit so the seam reads sharply.
+Photoreal domestic cat portrait, centred, the cat filling most of the
+frame, looking directly into the lens, shot straight on at the animal's
+own eye level, 50mm lens, shallow depth of field. Dim living room at
+night behind, far out of focus. One warm lamp from camera left, cool rim
+light along the right edge. Cinematic, fine grain, vertical 9:16. No
+text, no people, no hands, no collar.
+
+
+================================================================
+2. DUCHESS - OLD GREY LONGHAIR
+================================================================
+A very old long-haired grey cat with pale green eyes, immaculate fur,
+chin raised, eyes half-lidded in flat aristocratic contempt, sitting
+perfectly upright. Its closed mouth line is clearly visible below the
+nose, not buried in fur, lit so the seam reads sharply.
+Photoreal domestic cat portrait, centred, the cat filling most of the
+frame, looking directly into the lens, shot straight on at the animal's
+own eye level, 50mm lens, shallow depth of field. Dim living room at
+night behind, far out of focus. One warm lamp from camera left, cool rim
+light along the right edge. Cinematic, fine grain, vertical 9:16. No
+text, no people, no hands, no collar.
+
+
+================================================================
+3. VINCENT - BLACK CAT
+================================================================
+A sleek solid black cat, eyes wide and luminous with large pupils,
+caught mid-stare with an air of theatrical dread, one ear turned back as
+if listening for something behind it. Its closed mouth line is clearly
+visible and catching a highlight so the seam reads against the dark fur
+- do not let the mouth disappear into black.
+Photoreal domestic cat portrait, centred, the cat filling most of the
+frame, looking directly into the lens, shot straight on at the animal's
+own eye level, 50mm lens, shallow depth of field. Dim living room at
+night behind, far out of focus. Strong warm lamp from camera left to
+model the face, cool rim light along the right edge. Cinematic, fine
+grain, vertical 9:16. No text, no people, no hands, no collar.
+
+(Vincent is the risky one. A black cat in dim light is exactly how Mike
+went wrong. Light him harder than feels natural and check the mouth.)
+
+
+================================================================
+4. BISCUIT - KITTEN
+================================================================
+A tiny tabby kitten with enormous fully dilated eyes, fur slightly
+dishevelled and standing up on the head, an expression of total manic
+alertness. Its closed mouth line is clearly visible below the nose, lit
+so the seam reads sharply.
+Photoreal domestic cat portrait, centred, the kitten filling most of the
+frame, looking directly into the lens, shot straight on at the animal's
+own eye level, 50mm lens, shallow depth of field. Dim living room at
+night behind, far out of focus. One warm lamp from camera left, cool rim
+light along the right edge. Cinematic, fine grain, vertical 9:16. No
+text, no people, no hands, no collar.
+
+
+================================================================
+5. TERRENCE - ENORMOUS TABBY
+================================================================
+An extremely large tabby cat, vast and settled, jowls heavy, eyes half
+closed in serene unrepentant calm, chest filling the lower frame. Its
+closed mouth line is clearly visible beneath the heavy jowls, lit so the
+seam reads sharply.
+Photoreal domestic cat portrait, centred, the cat filling most of the
+frame, looking directly into the lens, shot straight on at the animal's
+own eye level, 50mm lens, shallow depth of field. Dim living room at
+night behind, far out of focus. One warm lamp from camera left, cool rim
+light along the right edge. Cinematic, fine grain, vertical 9:16. No
+text, no people, no hands, no collar.
+
+
+================================================================
+6. THE DOG - GOLDEN RETRIEVER
+================================================================
+A golden retriever seen straight on, soft dark eyes, head very slightly
+lowered, an open and guileless expression, mouth CLOSED and gentle - not
+panting, not smiling with the mouth open. The closed mouth line is
+clearly visible and catching the light.
+Photoreal dog portrait, centred, the dog filling most of the frame,
+looking directly into the lens, shot straight on at the animal's own eye
+level, 50mm lens, shallow depth of field. Dim living room at night
+behind, far out of focus. Warm lamp from camera left, brighter and
+warmer overall than the cats - it should feel like the only kind thing
+in the room. Cinematic, fine grain, vertical 9:16. No text, no people,
+no hands, no collar.
+
+(A retriever with its mouth open is the default image of the breed, so
+this one will fight you. Closed mouth, every time.)
+
+
+================================================================
+WHAT TO REJECT
+================================================================
+- The mouth open, hidden by fur, or lost in shadow  <-- most important
+- The cat in profile or looking away from the lens
+- Any collar, tag, text or watermark
+- Hands, people, or a second animal in frame
+- Framing noticeably wider or tighter than the rest of the set
+
+Two tests for each one:
+  1. Can you see the closed mouth line clearly? If not, regenerate.
+  2. Recognisable in one second at phone size with the sound off?
+     If you have to look twice to tell Mango from Terrence, regenerate.
